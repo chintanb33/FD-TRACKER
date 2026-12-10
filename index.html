@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FDTrack.in — Chintan & Reema FD & TDS Tracker</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Safe-area spacing for iPhone notch and home indicator */
+    .pt-safe {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+
+    .pb-nav-safe {
+      padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .pb-nav-safe {
+        padding-bottom: 3rem;
+      }
+    }
+
+    .bottom-bar-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    /* Smooth bottom-sheet & modal entrance */
+    @keyframes slideUp {
+      from {
+        transform: translateY(24px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-sheet {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B1120] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ======================================================================= -->
+  <!-- TOP STICKY HEADER                                                       -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-xl border-b border-slate-800/80 pt-safe">
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00D2FF]/20 to-indigo-500/20 border border-[#00D2FF]/40 flex items-center justify-center shrink-0 shadow-sm shadow-cyan-500/10">
+          <svg class="w-5 h-5 text-[#00D2FF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="12" cy="12" r="3" />
+            <path stroke-linecap="round" d="M12 7v2m0 6v2m-5-5h2m6 0h2" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">FDTrack<span class="text-[#00D2FF]">.in</span></span>
+            <span id="syncStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 shrink-0">
+              <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="syncStatusText">Ready</span>
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Chintan & Reema • FY 2026–27</p>
+        </div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openSyncModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#131C31] hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-cyan-300 transition active:scale-95">
+          <svg class="w-3.5 h-3.5 text-[#00D2FF] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share Sync</span>
+        </button>
+
+        <button type="button" onclick="openFdModal()" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#00D2FF] to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/20 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Add New FD</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT CONTAINER                                                  -->
+  <!-- ======================================================================= -->
+  <main class="max-w-5xl mx-auto px-4 pt-4 pb-nav-safe space-y-5">
+
+    <!-- 1. HOLDER SEGMENTED SWITCHER (All | Chintan | Reema) -->
+    <section aria-label="Holder Filter" class="bg-[#131C31] p-1 rounded-2xl border border-slate-800/90 grid grid-cols-3 gap-1">
+      <button type="button" id="filter-All" onclick="setHolderFilter('All')" class="holder-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-[#00D2FF] text-slate-950 shadow-sm">
+        All (Combined)
+      </button>
+      <button type="button" id="filter-Chintan" onclick="setHolderFilter('Chintan')" class="holder-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center text-slate-400 hover:text-white">
+        Chintan
+      </button>
+      <button type="button" id="filter-Reema" onclick="setHolderFilter('Reema')" class="holder-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center text-slate-400 hover:text-white">
+        Reema
+      </button>
+    </section>
+
+    <!-- 2. KPI SUMMARY CARDS (2x2 on Mobile, 4 Columns on Desktop) -->
+    <section id="section-dashboard" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <!-- KPI 1: Total Active FD Portfolio -->
+      <div class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-h-[112px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-400">Total FD Portfolio</span>
+          <span class="w-6 h-6 rounded-lg bg-cyan-500/10 text-[#00D2FF] flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-2">
+          <div id="kpiTotalPrincipal" class="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight truncate">₹0</div>
+          <p id="kpiActiveCount" class="text-[11px] text-cyan-400 font-medium mt-0.5 truncate">0 active deposits</p>
+        </div>
+      </div>
+
+      <!-- KPI 2: Per-Day Interest Earned -->
+      <div class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-h-[112px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-400">Per-Day Interest</span>
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-2">
+          <div class="flex items-baseline gap-1">
+            <span id="kpiPerDayInterest" class="text-lg sm:text-2xl font-extrabold text-emerald-400 tabular-nums tracking-tight truncate">₹0.00</span>
+            <span class="text-[11px] font-semibold text-slate-400 shrink-0">/day</span>
+          </div>
+          <p id="kpiMonthlyAvg" class="text-[11px] text-slate-400 mt-0.5 truncate">≈ ₹0 / month</p>
+        </div>
+      </div>
+
+      <!-- KPI 3: Total Interest in FY 2026-27 -->
+      <div class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-h-[112px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-400">FY 2026–27 Interest</span>
+          <span class="w-6 h-6 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-2">
+          <div id="kpiFyInterest" class="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight truncate">₹0</div>
+          <p id="kpiAvgRate" class="text-[11px] text-indigo-300 font-medium mt-0.5 truncate">Avg yield: 0.00% p.a.</p>
+        </div>
+      </div>
+
+      <!-- KPI 4: Upcoming Maturities (Next 90 Days) -->
+      <div class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-h-[112px]">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs font-medium text-slate-400">Maturing (90 Days)</span>
+          <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-2">
+          <div id="kpiUpcomingAmount" class="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight truncate">₹0</div>
+          <p id="kpiUpcomingCount" class="text-[11px] text-amber-400 font-medium mt-0.5 truncate">0 FDs maturing soon</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PER-YEAR FD BOOKING & MATURITY CHARTS (Responsive Bar Visualization) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Chart A: Per-Year FD Booking -->
+      <div class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">Per-Year FD Booking</h2>
+            <p class="text-xs text-slate-400">Principal booked per financial year</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-semibold text-cyan-300 shrink-0">
+            Booked FY
+          </span>
+        </div>
+        <!-- Bar Chart Canvas Container (Guaranteed Height) -->
+        <div id="bookingChartContainer" class="h-44 sm:h-48 pt-6 pb-1 px-1 flex items-end justify-around gap-2 sm:gap-3 border-b border-slate-800/90">
+          <!-- Bars rendered by JS -->
+        </div>
+        <div id="bookingChartLabels" class="pt-2 px-1 flex items-center justify-around gap-2 sm:gap-3 text-[10px] sm:text-xs font-semibold text-slate-400">
+          <!-- Labels rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Chart B: Per-Year FD Maturity -->
+      <div class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white">Per-Year FD Maturity</h2>
+            <p class="text-xs text-slate-400">Upcoming maturity payouts by FY</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-[11px] font-semibold text-indigo-300 shrink-0">
+            Payout FY
+          </span>
+        </div>
+        <!-- Bar Chart Canvas Container (Guaranteed Height) -->
+        <div id="maturityChartContainer" class="h-44 sm:h-48 pt-6 pb-1 px-1 flex items-end justify-around gap-2 sm:gap-3 border-b border-slate-800/90">
+          <!-- Bars rendered by JS -->
+        </div>
+        <div id="maturityChartLabels" class="pt-2 px-1 flex items-center justify-around gap-2 sm:gap-3 text-[10px] sm:text-xs font-semibold text-slate-400">
+          <!-- Labels rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BANK-WISE TDS LIMIT RADAR (₹40,000 PER PERSON PER BANK) -->
+    <section id="section-tds" class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-white">Bank-Wise TDS Limit Radar</h2>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-[10px] font-bold text-amber-300">
+              ₹40,000 / PAN Limit
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">FY 2026–27 projected interest per holder & bank (shift renewals before ₹40k)</p>
+        </div>
+      </div>
+
+      <div id="tdsRadarList" class="space-y-3.5">
+        <!-- TDS Progress Bars rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. FIXED DEPOSIT REGISTRY (ACTIVE & WITHDRAWN CARDS) -->
+    <section id="section-fds" class="bg-[#131C31] border border-slate-800/90 rounded-2xl p-4 sm:p-5 space-y-4">
+      <!-- Top Header & Active/Withdrawn Tabs -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Fixed Deposit Registry</h2>
+          <p class="text-xs text-slate-400">Tap any card action to set calendar alerts, edit, or record early withdrawal</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Active vs Withdrawn Toggle -->
+          <div class="bg-[#0B1120] p-1 rounded-xl border border-slate-800 flex items-center">
+            <button type="button" id="statusTab-active" onclick="setStatusFilter('active')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition">
+              Active (<span id="countActiveBadge">0</span>)
+            </button>
+            <button type="button" id="statusTab-withdrawn" onclick="setStatusFilter('withdrawn')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+              Withdrawn (<span id="countWithdrawnBadge">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Quick Sample Reset Row -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="searchInput" type="text" oninput="renderAll()" placeholder="Search by bank name (e.g. HDFC, ICICI, SBI)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+        </div>
+
+        <button type="button" id="clearSampleBtn" onclick="openClearSampleModal()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs font-semibold text-rose-300 transition shrink-0">
+          Clear Sample FDs
+        </button>
+      </div>
+
+      <!-- FD Cards Grid -->
+      <div id="fdCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- FD Cards rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MOBILE FIXED BOTTOM NAVIGATION BAR                                      -->
+  <!-- ======================================================================= -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0B1120]/95 backdrop-blur-xl border-t border-slate-800/90 bottom-bar-safe">
+    <div class="grid grid-cols-4 items-center h-16 px-2">
+      <button type="button" onclick="scrollToSection('section-dashboard')" class="flex flex-col items-center justify-center gap-1 text-[#00D2FF] py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="text-[10px] font-bold">Dashboard</span>
+      </button>
+
+      <button type="button" onclick="scrollToSection('section-tds')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span class="text-[10px] font-medium">TDS Radar</span>
+      </button>
+
+      <button type="button" onclick="scrollToSection('section-fds')" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-white py-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="text-[10px] font-medium">My FDs</span>
+      </button>
+
+      <button type="button" onclick="openFdModal()" class="flex flex-col items-center justify-center gap-0.5 py-1">
+        <div class="w-11 h-11 -mt-5 rounded-2xl bg-gradient-to-tr from-[#00D2FF] to-sky-500 text-slate-950 flex items-center justify-center shadow-lg shadow-cyan-500/35 border-2 border-[#0B1120] active:scale-90 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold text-[#00D2FF]">Add FD</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: ADD / EDIT FIXED DEPOSIT BOTTOM SHEET                          -->
+  <!-- ======================================================================= -->
+  <div id="fdModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target === this) closeFdModal()">
+    <div class="animate-sheet w-full sm:max-w-lg bg-[#131C31] border-t sm:border border-slate-700/80 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="sticky top-0 z-10 bg-[#131C31]/95 backdrop-blur px-5 pt-4 pb-3 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-white">Add New Fixed Deposit</h3>
+          <p class="text-xs text-slate-400">Track earnings & separate ₹40k PAN TDS limits</p>
+        </div>
+        <button type="button" onclick="closeFdModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="fdForm" onsubmit="handleSaveFd(event)" class="p-5 space-y-4">
+        <input type="hidden" id="editFdId" value="" />
+
+        <!-- Holder Name Toggle -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">Holder Name</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="holderBtn-Chintan" onclick="selectFormHolder('Chintan')" class="py-2.5 px-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#00D2FF]"></span>
+              <span>Chintan</span>
+            </button>
+            <button type="button" id="holderBtn-Reema" onclick="selectFormHolder('Reema')" class="py-2.5 px-3 rounded-xl border border-slate-700 bg-[#0B1120] text-slate-400 font-semibold text-sm flex items-center justify-center gap-2 transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400"></span>
+              <span>Reema</span>
+            </button>
+          </div>
+          <input type="hidden" id="formHolder" value="Chintan" />
+        </div>
+
+        <!-- Bank Name -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="formBankSelect" class="text-xs font-semibold text-slate-300">Bank / Institution Name</label>
+            <button type="button" onclick="toggleManageBanksDrawer()" class="text-[11px] font-semibold text-[#00D2FF] hover:underline">
+              + Add / Manage Banks
+            </button>
+          </div>
+          <select id="formBankSelect" onchange="handleBankSelectChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm text-white focus:outline-none focus:border-[#00D2FF]">
+            <!-- Populated dynamically with default + custom banks -->
+          </select>
+
+          <!-- Quick Add Custom Bank Inline Box -->
+          <div id="customBankAddBox" class="hidden mt-2 p-3 rounded-xl bg-[#0B1120] border border-cyan-500/35 space-y-2">
+            <label for="newBankNameInput" class="block text-[11px] font-semibold text-cyan-300">New Bank / SFB / NBFC Name</label>
+            <div class="flex gap-2">
+              <input id="newBankNameInput" type="text" placeholder="e.g. Bajaj Finance, Suryoday SFB..." onkeydown="if(event.key==='Enter'){event.preventDefault();saveCustomBank();}" class="flex-1 px-3 py-2 rounded-xl bg-[#131C31] border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00D2FF]" />
+              <button type="button" onclick="saveCustomBank()" class="px-3.5 py-2 rounded-xl bg-[#00D2FF] hover:bg-cyan-300 text-slate-950 font-extrabold text-xs shrink-0 transition">
+                Save Bank
+              </button>
+            </div>
+            <!-- Saved Custom Banks Chips (for easy removal if needed) -->
+            <div id="customBanksChips" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- 1) FD Amount & 4) Rate of Interest -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="formAmount" class="block text-xs font-semibold text-slate-300 mb-1.5">1. FD Amount (₹)</label>
+            <input id="formAmount" type="number" min="1000" step="any" required placeholder="500000" oninput="autoEstimateMaturity()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:border-[#00D2FF]" />
+          </div>
+          <div>
+            <label for="formRate" class="block text-xs font-semibold text-slate-300 mb-1.5">4. Interest Rate (% p.a.)</label>
+            <input id="formRate" type="number" min="0.1" max="25" step="0.01" required placeholder="7.25" oninput="autoEstimateMaturity()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:border-[#00D2FF]" />
+          </div>
+        </div>
+
+        <!-- 2) FD Created On & 3) FD Mature Date -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="formCreated" class="block text-xs font-semibold text-slate-300 mb-1.5">2. FD Created On</label>
+            <input id="formCreated" type="date" required oninput="autoEstimateMaturity()" class="w-full px-3 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-[#00D2FF]" />
+          </div>
+          <div>
+            <label for="formMature" class="block text-xs font-semibold text-slate-300 mb-1.5">3. FD Mature Date</label>
+            <input id="formMature" type="date" required oninput="autoEstimateMaturity()" class="w-full px-3 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-[#00D2FF]" />
+          </div>
+        </div>
+
+        <!-- 5) FD Mature Amount -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="formMatureAmount" class="text-xs font-semibold text-slate-300">5. FD Mature Amount (₹)</label>
+            <button type="button" onclick="autoEstimateMaturity(true)" class="text-[11px] font-semibold text-[#00D2FF] hover:underline">
+              Auto-Calculate (Quarterly)
+            </button>
+          </div>
+          <input id="formMatureAmount" type="number" min="100" step="any" required placeholder="615420" oninput="handleManualMatureEdit()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm font-bold text-white tabular-nums focus:outline-none focus:border-[#00D2FF]" />
+        </div>
+
+        <!-- Live Per-Day Interest, Total Interest & TDS Impact Box -->
+        <div class="rounded-2xl bg-[#0B1120] border border-cyan-500/25 p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400">Per-Day Interest Earned:</span>
+            <span id="previewDailyInt" class="font-extrabold text-emerald-400 tabular-nums">₹0.00 / day</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400">Total Maturity Interest:</span>
+            <span id="previewTotalInt" class="font-bold text-white tabular-nums">₹0</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span id="previewTdsLabel" class="text-slate-400">Chintan Bank TDS Impact:</span>
+            <span id="previewTdsBadge" class="font-bold text-cyan-300 tabular-nums">+₹0 / yr</span>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="pt-1 flex items-center gap-3">
+          <button type="button" onclick="closeFdModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition">
+            Cancel
+          </button>
+          <button type="submit" id="saveFdSubmitBtn" class="flex-[2] py-3 rounded-xl bg-gradient-to-r from-[#00D2FF] to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition active:scale-95">
+            Save Fixed Deposit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: EARLY WITHDRAWAL / PREMATURE CLOSURE SHEET                     -->
+  <!-- ======================================================================= -->
+  <div id="withdrawModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target === this) closeWithdrawModal()">
+    <div class="animate-sheet w-full sm:max-w-md bg-[#131C31] border-t sm:border border-amber-500/35 rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-[10px] font-bold text-amber-300 mb-1">PREMATURE CLOSURE</span>
+          <h3 class="text-base font-bold text-white">Early FD Withdrawal</h3>
+          <p id="withdrawFdSummary" class="text-xs text-slate-400 mt-0.5">Bank • ₹0</p>
+        </div>
+        <button type="button" onclick="closeWithdrawModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="confirmEarlyWithdrawal(event)" class="space-y-3.5">
+        <input type="hidden" id="withdrawFdId" value="" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="withdrawDate" class="block text-xs font-semibold text-slate-300 mb-1">Withdrawal Date</label>
+            <input id="withdrawDate" type="date" required oninput="recalcEarlyPayout()" class="w-full px-3 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="withdrawPenalty" class="block text-xs font-semibold text-slate-300 mb-1">Penalty Rate (%)</label>
+            <input id="withdrawPenalty" type="number" step="0.1" min="0" max="5" value="1.0" oninput="recalcEarlyPayout()" class="w-full px-3 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="withdrawPayout" class="block text-xs font-semibold text-slate-300 mb-1">Actual Payout Credited (₹)</label>
+          <input id="withdrawPayout" type="number" step="any" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-sm font-bold text-amber-300 tabular-nums focus:outline-none focus:border-amber-400" />
+          <p class="text-[11px] text-slate-400 mt-1">Interest earned until closure remains counted in FY 2026–27 TDS Radar.</p>
+        </div>
+
+        <div class="flex items-center gap-3 pt-1">
+          <button type="button" onclick="closeWithdrawModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="flex-[2] py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">Confirm Early Withdrawal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: DELETE CONFIRMATION MODAL                                      -->
+  <!-- ======================================================================= -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target === this) closeDeleteModal()">
+    <div class="animate-sheet w-full sm:max-w-sm bg-[#131C31] border-t sm:border border-rose-500/40 rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Delete This Entry?</h3>
+          <p id="deleteFdLabel" class="text-xs text-slate-400">Remove mistaken FD permanently</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Use <strong>Delete</strong> only if this FD was entered by mistake. If you closed the FD early at the bank, use <strong>Early Withdraw</strong> instead so your TDS tracker stays accurate.
+      </p>
+
+      <input type="hidden" id="deleteFdId" value="" />
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Keep FD</button>
+        <button type="button" onclick="executeDeleteFd()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold transition">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: HOUSEHOLD REAL-TIME SYNC & BACKUP SHEET                        -->
+  <!-- ======================================================================= -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target === this) closeSyncModal()">
+    <div class="animate-sheet w-full sm:max-w-md bg-[#131C31] border-t sm:border border-slate-700/80 rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Chintan & Reema Live Sync</h3>
+          <p class="text-xs text-slate-400">Zero-setup automatic live sync across both phones</p>
+        </div>
+        <button type="button" onclick="closeSyncModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Connection Status Card -->
+      <div id="syncModalBanner" class="rounded-2xl p-3 border border-emerald-500/35 bg-emerald-500/10 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalSyncDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <div class="min-w-0">
+            <p id="modalSyncTitle" class="text-xs font-bold text-emerald-300 truncate">Live Sync Active</p>
+            <p id="modalSyncSub" class="text-[11px] text-slate-300 truncate">Any change updates both phones automatically</p>
+          </div>
+        </div>
+        <span id="displayRoomCode" class="font-mono text-[11px] font-bold px-2 py-1 rounded-lg bg-[#0B1120] text-[#00D2FF] shrink-0">CHINTAN-REEMA</span>
+      </div>
+
+      <!-- 1. 1-Tap Invite Link for Reema -->
+      <div class="bg-[#0B1120] border border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-white">1. Share Live Link with Reema</p>
+        <p class="text-[11px] text-slate-400">Send this link on WhatsApp. As soon as Reema opens it, both phones sync live with zero setup:</p>
+        <button type="button" onclick="copyInviteLink()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#00D2FF] to-sky-500 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Copy 1-Tap Invite Link for Reema</span>
+        </button>
+      </div>
+
+      <!-- 2. Secret Room Code -->
+      <div class="bg-[#0B1120] border border-slate-800 rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="roomCodeInput" class="block text-xs font-bold text-white">2. Private Household Room Code</label>
+          <button type="button" onclick="generatePrivateRoomCode()" class="text-[11px] font-semibold text-[#00D2FF] hover:underline">
+            Generate private code
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400">Use a unique code (e.g., <span class="font-mono text-slate-200">CHINTAN-REEMA-8492</span>) so only your two phones share data.</p>
+        <div class="flex gap-2">
+          <input id="roomCodeInput" type="text" placeholder="e.g. CHINTAN-REEMA-8492" class="flex-1 px-3.5 py-2 rounded-xl bg-[#131C31] border border-slate-700 text-xs text-white uppercase font-mono focus:outline-none focus:border-[#00D2FF]" />
+          <button type="button" onclick="switchHouseholdRoom()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">Apply</button>
+        </div>
+      </div>
+
+      <!-- Instant JSON Backup / Restore (Offline Fallback) -->
+      <div class="pt-2 border-t border-slate-800 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="copyBackupPayload()" class="flex-1 py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs font-semibold text-slate-300">
+            Copy Backup Code
+          </button>
+          <button type="button" onclick="toggleRestoreBox()" class="flex-1 py-2 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs font-semibold text-slate-300">
+            Paste Backup Code
+          </button>
+        </div>
+
+        <button type="button" id="syncModalClearSampleBtn" onclick="closeSyncModal(); openClearSampleModal();" class="w-full py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-xs font-semibold text-rose-300 transition">
+          Clear Sample FDs / Reset Demo Data
+        </button>
+      </div>
+
+      <div id="restoreBox" class="hidden space-y-2">
+        <textarea id="restoreTextarea" rows="2" placeholder="Paste backup code here..." class="w-full p-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-xs text-white focus:outline-none focus:border-[#00D2FF]"></textarea>
+        <button type="button" onclick="applyBackupPayload()" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Import & Merge FDs</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: CLEAR SAMPLE FDS CONFIRMATION MODAL                            -->
+  <!-- ======================================================================= -->
+  <div id="clearSampleModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-950/80 backdrop-blur-sm p-0 sm:p-4" onclick="if(event.target === this) closeClearSampleModal()">
+    <div class="animate-sheet w-full sm:max-w-sm bg-[#131C31] border-t sm:border border-rose-500/40 rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-white">Clear Sample FDs?</h3>
+          <p class="text-xs text-slate-400">Remove demo deposits permanently</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        This will remove all pre-loaded sample Fixed Deposits while keeping any real FDs you added intact. Sample FDs will not reappear when you reload the app.
+      </p>
+
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="closeClearSampleModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmClearSampleFds()" class="flex-[1.4] py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold shadow-lg shadow-rose-500/20 transition active:scale-95">
+          Yes, Clear Sample FDs
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- TOAST NOTIFICATION BANNER                                               -->
+  <!-- ======================================================================= -->
+  <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/95 border border-cyan-500/40 text-xs font-semibold text-white shadow-xl backdrop-blur">
+    <span class="w-2 h-2 rounded-full bg-[#00D2FF]"></span>
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC + ZERO-SETUP NTFY.SH REAL-TIME SYNC ENGINE            -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. STATE & INITIAL SAMPLE PORTFOLIO (CHINTAN & REEMA)
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY_PREFIX = 'fdtrack_household_v3_';
+    const NTFY_BASE = 'https://ntfy.sh';
+    const DEVICE_ID = localStorage.getItem('fdtrack_device_id') || ('dev_' + Math.random().toString(36).slice(2, 10));
+    localStorage.setItem('fdtrack_device_id', DEVICE_ID);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let roomCode = (urlParams.get('room') || localStorage.getItem('fdtrack_room_code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (!roomCode) {
+      // Auto-generate a private household room code on first launch so Chintan & Reema don't collide with anyone else
+      const randPin = Math.floor(1000 + Math.random() * 9000);
+      roomCode = `CHINTAN-REEMA-${randPin}`;
+    }
+    localStorage.setItem('fdtrack_room_code', roomCode);
+
+    let currentHolderFilter = 'All';    // 'All' | 'Chintan' | 'Reema'
+    let currentStatusFilter = 'active'; // 'active' | 'withdrawn'
+    let fdRecords = [];
+    let customBanks = [];
+    let lastUpdatedTs = Number(localStorage.getItem(`${STORAGE_KEY_PREFIX}${roomCode}_ts`) || 0);
+    let ntfyEventSource = null;
+    let ntfyPollInterval = null;
+    const processedEventIds = new Set();
+
+    const DEFAULT_BANKS = [
+      'Suryoday Small Finance Bank',
+      'Unity Small Finance Bank',
+      'ICICI Bank',
+      'Federal Bank'
+    ];
+
+    const DEFAULT_SAMPLE_FDS = [
+      {
+        id: 'sample-1',
+        holder: 'Chintan',
+        bank: 'Suryoday Small Finance Bank',
+        amount: 500000,
+        rate: 8.25,
+        createdOn: '2025-04-15',
+        matureDate: '2027-04-15',
+        matureAmount: 588800,
+        status: 'active',
+        isSample: true
+      },
+      {
+        id: 'sample-2',
+        holder: 'Reema',
+        bank: 'Unity Small Finance Bank',
+        amount: 425000,
+        rate: 8.50,
+        createdOn: '2025-08-10',
+        matureDate: '2027-08-10',
+        matureAmount: 502750,
+        status: 'active',
+        isSample: true
+      },
+      {
+        id: 'sample-3',
+        holder: 'Chintan',
+        bank: 'ICICI Bank',
+        amount: 450000,
+        rate: 7.20,
+        createdOn: '2026-01-20',
+        matureDate: '2027-01-20',
+        matureAmount: 483300,
+        status: 'active',
+        isSample: true
+      },
+      {
+        id: 'sample-4',
+        holder: 'Reema',
+        bank: 'Federal Bank',
+        amount: 380000,
+        rate: 7.35,
+        createdOn: '2026-05-05',
+        matureDate: '2028-05-05',
+        matureAmount: 439850,
+        status: 'active',
+        isSample: true
+      },
+      {
+        id: 'sample-5',
+        holder: 'Chintan',
+        bank: 'Federal Bank',
+        amount: 325000,
+        rate: 7.40,
+        createdOn: '2024-11-12',
+        matureDate: '2027-02-10',
+        matureAmount: 383200,
+        status: 'active',
+        isSample: true
+      },
+      {
+        id: 'sample-6',
+        holder: 'Reema',
+        bank: 'ICICI Bank',
+        amount: 300000,
+        rate: 7.25,
+        createdOn: '2026-06-18',
+        matureDate: '2029-06-18',
+        matureAmount: 372150,
+        status: 'active',
+        isSample: true
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. FINANCIAL & FORMATTING HELPERS (INDIAN NUMBERING & FY LOGIC)
+    // -------------------------------------------------------------------------
+    function formatINR(num) {
+      const val = Math.round(Number(num) || 0);
+      return '₹' + val.toLocaleString('en-IN');
+    }
+
+    function formatINRDecimal(num) {
+      const val = Number(num) || 0;
+      return '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatCompactINR(num) {
+      const val = Number(num) || 0;
+      if (val >= 10000000) return '₹' + (val / 10000000).toFixed(2).replace(/\.00$/, '') + 'Cr';
+      if (val >= 100000) return '₹' + (val / 100000).toFixed(1).replace(/\.0$/, '') + 'L';
+      if (val >= 1000) return '₹' + (val / 1000).toFixed(0) + 'k';
+      return '₹' + Math.round(val);
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getFinancialYearLabel(dateStr) {
+      if (!dateStr) return 'FY 2026-27';
+      const d = new Date(dateStr + 'T00:00:00');
+      const year = d.getFullYear();
+      const month = d.getMonth(); // 0 = Jan, 3 = Apr
+      const startYear = month >= 3 ? year : year - 1;
+      const endShort = String(startYear + 1).slice(-2);
+      return `FY ${startYear}-${endShort}`;
+    }
+
+    function calcPerDayInterest(fd) {
+      if (!fd || fd.status === 'withdrawn') return 0;
+      return (Number(fd.amount || 0) * Number(fd.rate || 0)) / (100 * 365);
+    }
+
+    // Calculate interest accrued strictly inside FY 2026-27 (Apr 1, 2026 – Mar 31, 2027)
+    function calcFy2627Interest(fd) {
+      const fyStart = new Date('2026-04-01T00:00:00');
+      const fyEnd = new Date('2027-03-31T23:59:59');
+      const created = new Date(fd.createdOn + 'T00:00:00');
+      const endDateStr = fd.status === 'withdrawn' && fd.withdrawnOn ? fd.withdrawnOn : fd.matureDate;
+      const end = new Date(endDateStr + 'T00:00:00');
+
+      const effectiveStart = created > fyStart ? created : fyStart;
+      const effectiveEnd = end < fyEnd ? end : fyEnd;
+      if (effectiveEnd < effectiveStart) return 0;
+
+      const daysInFy = Math.floor((effectiveEnd - effectiveStart) / (1000 * 60 * 60 * 24)) + 1;
+      const effectiveRate = fd.status === 'withdrawn'
+        ? Math.max(0, Number(fd.rate || 0) - Number(fd.penaltyRate || 0))
+        : Number(fd.rate || 0);
+
+      return (Number(fd.amount || 0) * effectiveRate * daysInFy) / (100 * 365);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. LOCAL STORAGE & ZERO-SETUP NTFY.SH REAL-TIME SYNC ENGINE
+    // -------------------------------------------------------------------------
+    function getTopicName(code) {
+      return `fdtrack_in_live_${code.toLowerCase().replace(/[^a-z0-9-]/g, '')}`;
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const rawBanks = localStorage.getItem(`${STORAGE_KEY_PREFIX}${roomCode}_banks`);
+        if (rawBanks) {
+          const parsedBanks = JSON.parse(rawBanks);
+          if (Array.isArray(parsedBanks)) customBanks = parsedBanks;
+        }
+      } catch (e) {
+        console.warn('Custom banks read error:', e);
+      }
+
+      const samplesCleared = localStorage.getItem(`${STORAGE_KEY_PREFIX}${roomCode}_samples_cleared`) === '1';
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PREFIX + roomCode);
+        lastUpdatedTs = Number(localStorage.getItem(`${STORAGE_KEY_PREFIX}${roomCode}_ts`) || 0);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            fdRecords = samplesCleared ? parsed.filter((f) => !f.isSample) : parsed;
+            return true;
+          }
+        }
+      } catch (e) {
+        console.warn('Local storage read error:', e);
+      }
+      // If opened via ?room= invite link or user already cleared sample FDs, start clean
+      if (urlParams.get('room') || samplesCleared) {
+        fdRecords = [];
+        return false;
+      }
+      fdRecords = JSON.parse(JSON.stringify(DEFAULT_SAMPLE_FDS));
+      return false;
+    }
+
+    function saveToLocalStorage(ts = Date.now()) {
+      try {
+        lastUpdatedTs = ts;
+        localStorage.setItem(STORAGE_KEY_PREFIX + roomCode, JSON.stringify(fdRecords));
+        localStorage.setItem(`${STORAGE_KEY_PREFIX}${roomCode}_banks`, JSON.stringify(customBanks));
+        localStorage.setItem(`${STORAGE_KEY_PREFIX}${roomCode}_ts`, String(lastUpdatedTs));
+      } catch (e) {
+        console.warn('Local storage write error:', e);
+      }
+    }
+
+    function setSyncBadge(mode, label, detail = '') {
+      const pill = document.getElementById('syncStatusPill');
+      const dot = document.getElementById('syncStatusDot');
+      const text = document.getElementById('syncStatusText');
+      if (pill && dot && text) {
+        text.textContent = label;
+        if (mode === 'cloud') {
+          pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+        } else if (mode === 'syncing') {
+          pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping';
+        } else {
+          pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/25 shrink-0';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        }
+      }
+
+      const banner = document.getElementById('syncModalBanner');
+      const mDot = document.getElementById('modalSyncDot');
+      const mTitle = document.getElementById('modalSyncTitle');
+      const mSub = document.getElementById('modalSyncSub');
+      if (banner && mDot && mTitle && mSub) {
+        if (mode === 'cloud') {
+          banner.className = 'rounded-2xl p-3 border border-emerald-500/35 bg-emerald-500/10 flex items-center justify-between gap-2';
+          mDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
+          mTitle.className = 'text-xs font-bold text-emerald-300 truncate';
+          mTitle.textContent = 'Live Sync Active';
+          mSub.textContent = detail || 'Changes sync automatically to both phones';
+        } else {
+          banner.className = 'rounded-2xl p-3 border border-amber-500/30 bg-amber-500/10 flex items-center justify-between gap-2';
+          mDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+          mTitle.className = 'text-xs font-bold text-amber-200 truncate';
+          mTitle.textContent = 'Reconnecting Live Sync...';
+          mSub.textContent = detail || 'Using cached data; retrying automatically';
+        }
+      }
+    }
+
+    function handleIncomingNtfyPacket(rawLine) {
+      if (!rawLine || !rawLine.trim()) return;
+      try {
+        const envelope = JSON.parse(rawLine);
+        if (envelope.event !== 'message' || !envelope.message) return;
+        if (envelope.id && processedEventIds.has(envelope.id)) return;
+        if (envelope.id) processedEventIds.add(envelope.id);
+
+        const payload = JSON.parse(envelope.message);
+        if (!payload || payload.type !== 'FDTRACK_STATE' || !Array.isArray(payload.records)) return;
+
+        // Apply if newer than our local state
+        if (Number(payload.ts || 0) > lastUpdatedTs) {
+          const samplesCleared = localStorage.getItem(`${STORAGE_KEY_PREFIX}${roomCode}_samples_cleared`) === '1';
+          fdRecords = samplesCleared
+            ? payload.records.filter((f) => !f.isSample)
+            : payload.records;
+          if (Array.isArray(payload.customBanks)) {
+            customBanks = payload.customBanks;
+          }
+          saveToLocalStorage(Number(payload.ts));
+          populateBankDropdown();
+          renderAll();
+          if (payload.sender && payload.sender !== DEVICE_ID) {
+            showToast('Live update received from partner');
+          }
+        }
+      } catch (e) {
+        // Ignore non-JSON keepalive lines
+      }
+    }
+
+    async function fetchNtfyHistory(targetRoom) {
+      const topic = getTopicName(targetRoom);
+      try {
+        const res = await fetch(`${NTFY_BASE}/${encodeURIComponent(topic)}/json?poll=1&since=all`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const lines = text.split('\n').filter(Boolean);
+        lines.forEach((line) => handleIncomingNtfyPacket(line));
+
+        // If room has no cloud history yet and we have local records, publish initial state so partner gets it immediately
+        if (lines.length === 0 && fdRecords.length > 0) {
+          await publishStateToNtfy(true);
+        }
+        setSyncBadge('cloud', 'Live Synced');
+      } catch (err) {
+        console.warn('ntfy history fetch warning:', err);
+        setSyncBadge('local', 'Offline Mode');
+      }
+    }
+
+    async function publishStateToNtfy(silent = false) {
+      const ts = Date.now();
+      saveToLocalStorage(ts);
+      const topic = getTopicName(roomCode);
+
+      if (!silent) setSyncBadge('syncing', 'Syncing...');
+
+      try {
+        const packet = JSON.stringify({
+          type: 'FDTRACK_STATE',
+          ts,
+          sender: DEVICE_ID,
+          records: fdRecords,
+          customBanks: customBanks
+        });
+
+        const res = await fetch(`${NTFY_BASE}/${encodeURIComponent(topic)}`, {
+          method: 'POST',
+          headers: {
+            'Title': 'FDTrack Sync',
+            'Cache': 'yes'
+          },
+          body: packet
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setSyncBadge('cloud', 'Live Synced');
+      } catch (err) {
+        console.warn('ntfy publish failed (saved locally):', err);
+        setSyncBadge('local', 'Saved Locally');
+      }
+    }
+
+    function startNtfyStream(targetRoom) {
+      if (ntfyEventSource) {
+        ntfyEventSource.close();
+        ntfyEventSource = null;
+      }
+      if (ntfyPollInterval) {
+        clearInterval(ntfyPollInterval);
+        ntfyPollInterval = null;
+      }
+
+      const topic = getTopicName(targetRoom);
+      setSyncBadge('syncing', 'Connecting...');
+
+      // 1. Fetch cached history immediately
+      fetchNtfyHistory(targetRoom);
+
+      // 2. Open live Server-Sent Events stream for instant updates across phones
+      if (typeof EventSource !== 'undefined') {
+        ntfyEventSource = new EventSource(`${NTFY_BASE}/${encodeURIComponent(topic)}/sse`);
+        ntfyEventSource.onopen = () => {
+          setSyncBadge('cloud', 'Live Synced');
+        };
+        ntfyEventSource.onmessage = (event) => {
+          if (event && event.data) {
+            handleIncomingNtfyPacket(event.data);
+            setSyncBadge('cloud', 'Live Synced');
+          }
+        };
+        ntfyEventSource.onerror = () => {
+          // Mobile Safari/Chrome may pause background SSE; keep a gentle 6s poll backup
+          if (!ntfyPollInterval) {
+            ntfyPollInterval = setInterval(() => fetchNtfyHistory(targetRoom), 6000);
+          }
+        };
+      } else {
+        ntfyPollInterval = setInterval(() => fetchNtfyHistory(targetRoom), 5000);
+      }
+
+      // Also refresh whenever user switches back to the app on their phone
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          fetchNtfyHistory(roomCode);
+        }
+      });
+    }
+
+    function initCloudSync() {
+      document.getElementById('displayRoomCode').textContent = roomCode;
+      loadFromLocalStorage();
+      populateBankDropdown();
+      renderAll();
+      startNtfyStream(roomCode);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3B. BANK LIST & CUSTOM BANK MANAGEMENT
+    // -------------------------------------------------------------------------
+    function getAllBanks() {
+      const seen = new Set();
+      const combined = [];
+      // Put user's saved custom banks at the top for quick access, followed by defaults
+      [...customBanks, ...DEFAULT_BANKS].forEach((b) => {
+        const clean = String(b || '').trim();
+        if (clean && !seen.has(clean.toLowerCase())) {
+          seen.add(clean.toLowerCase());
+          combined.push(clean);
+        }
+      });
+      return combined;
+    }
+
+    function populateBankDropdown(selectedBank = null) {
+      const select = document.getElementById('formBankSelect');
+      if (!select) return;
+      const currentVal = selectedBank || select.value;
+      const banks = getAllBanks();
+
+      select.innerHTML = banks.map((bank) => {
+        const escaped = bank.replace(/"/g, '&quot;');
+        return `<option value="${escaped}">${bank}</option>`;
+      }).join('') + `<option value="__ADD_CUSTOM__">+ Add Custom Bank...</option>`;
+
+      if (currentVal && banks.includes(currentVal)) {
+        select.value = currentVal;
+      } else if (banks.length > 0) {
+        select.value = banks[0];
+      }
+      renderCustomBankChips();
+    }
+
+    function renderCustomBankChips() {
+      const container = document.getElementById('customBanksChips');
+      if (!container) return;
+      if (customBanks.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-slate-500">No custom banks saved yet.</span>`;
+        return;
+      }
+      container.innerHTML = customBanks.map((bank) => {
+        const safeArg = bank.replace(/'/g, "\\'");
+        return `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-[11px] font-semibold text-cyan-200">
+            <span>${bank}</span>
+            <button type="button" onclick="removeCustomBank('${safeArg}')" title="Remove custom bank" class="text-slate-400 hover:text-rose-400 font-bold leading-none">&times;</button>
+          </span>
+        `;
+      }).join('');
+    }
+
+    window.toggleManageBanksDrawer = function () {
+      const box = document.getElementById('customBankAddBox');
+      if (!box) return;
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !isHidden);
+      if (isHidden) {
+        renderCustomBankChips();
+        const inp = document.getElementById('newBankNameInput');
+        if (inp) inp.focus();
+      }
+    };
+
+    window.saveCustomBank = async function () {
+      const inp = document.getElementById('newBankNameInput');
+      if (!inp) return;
+      const rawName = inp.value.trim();
+      if (!rawName) {
+        showToast('Enter a bank name first');
+        return;
+      }
+
+      const existingMatch = getAllBanks().find((b) => b.toLowerCase() === rawName.toLowerCase());
+      const finalName = existingMatch || rawName;
+
+      if (!existingMatch) {
+        customBanks.unshift(finalName);
+      }
+
+      inp.value = '';
+      populateBankDropdown(finalName);
+      document.getElementById('customBankAddBox').classList.add('hidden');
+      updateLivePreview();
+      await publishStateToNtfy(true);
+      showToast(`Added "${finalName}" & synced`);
+    };
+
+    window.removeCustomBank = async function (bankName) {
+      customBanks = customBanks.filter((b) => b !== bankName);
+      populateBankDropdown();
+      updateLivePreview();
+      publishStateToNtfy(true);
+      showToast(`Removed "${bankName}"`);
+    };
+
+    // -------------------------------------------------------------------------
+    // 4. MASTER RENDER PIPELINE (KPIS, CHARTS, TDS RADAR, REGISTRY)
+    // -------------------------------------------------------------------------
+    window.renderAll = function () {
+      const holderFds = currentHolderFilter === 'All'
+        ? fdRecords
+        : fdRecords.filter((f) => f.holder === currentHolderFilter);
+
+      const activeFds = holderFds.filter((f) => f.status !== 'withdrawn');
+      const withdrawnFds = holderFds.filter((f) => f.status === 'withdrawn');
+
+      const hasSamples = fdRecords.some((f) => f.isSample);
+      const clearBtn = document.getElementById('clearSampleBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !hasSamples);
+      }
+      const syncClearBtn = document.getElementById('syncModalClearSampleBtn');
+      if (syncClearBtn) {
+        syncClearBtn.classList.toggle('hidden', !hasSamples);
+      }
+
+      renderKpis(activeFds, holderFds);
+      renderCharts(activeFds);
+      renderTdsRadar(holderFds);
+      renderRegistry(activeFds, withdrawnFds);
+    };
+
+    function renderKpis(activeFds, allHolderFds) {
+      const totalPrincipal = activeFds.reduce((sum, f) => sum + Number(f.amount || 0), 0);
+      const totalDailyInt = activeFds.reduce((sum, f) => sum + calcPerDayInterest(f), 0);
+      const totalFyInt = allHolderFds.reduce((sum, f) => sum + calcFy2627Interest(f), 0);
+
+      const weightedRateSum = activeFds.reduce((sum, f) => sum + Number(f.amount) * Number(f.rate), 0);
+      const avgRate = totalPrincipal > 0 ? weightedRateSum / totalPrincipal : 0;
+
+      const today = new Date();
+      const in90Days = new Date();
+      in90Days.setDate(today.getDate() + 90);
+
+      const upcomingList = activeFds.filter((f) => {
+        const mDate = new Date(f.matureDate + 'T00:00:00');
+        return mDate >= today && mDate <= in90Days;
+      });
+      const upcomingSum = upcomingList.reduce((sum, f) => sum + Number(f.matureAmount || f.amount), 0);
+
+      document.getElementById('kpiTotalPrincipal').textContent = formatINR(totalPrincipal);
+      document.getElementById('kpiActiveCount').textContent = `${activeFds.length} active deposit${activeFds.length === 1 ? '' : 's'}`;
+
+      document.getElementById('kpiPerDayInterest').textContent = formatINRDecimal(totalDailyInt);
+      document.getElementById('kpiMonthlyAvg').textContent = `≈ ${formatINR(totalDailyInt * 30.4)} / month`;
+
+      document.getElementById('kpiFyInterest').textContent = formatINR(totalFyInt);
+      document.getElementById('kpiAvgRate').textContent = `Avg yield: ${avgRate.toFixed(2)}% p.a.`;
+
+      document.getElementById('kpiUpcomingAmount').textContent = formatINR(upcomingSum);
+      document.getElementById('kpiUpcomingCount').textContent = `${upcomingList.length} FD${upcomingList.length === 1 ? '' : 's'} maturing soon`;
+    }
+
+    function renderCharts(activeFds) {
+      const bookingMap = {};
+      const maturityMap = {};
+
+      activeFds.forEach((fd) => {
+        const bFy = getFinancialYearLabel(fd.createdOn);
+        bookingMap[bFy] = (bookingMap[bFy] || 0) + Number(fd.amount || 0);
+
+        const mFy = getFinancialYearLabel(fd.matureDate);
+        maturityMap[mFy] = (maturityMap[mFy] || 0) + Number(fd.matureAmount || fd.amount || 0);
+      });
+
+      drawBarSeries('bookingChartContainer', 'bookingChartLabels', bookingMap, 'from-cyan-500 to-[#00D2FF]');
+      drawBarSeries('maturityChartContainer', 'maturityChartLabels', maturityMap, 'from-indigo-500 to-violet-400');
+    }
+
+    function drawBarSeries(barsId, labelsId, dataMap, gradientClass) {
+      const barsEl = document.getElementById(barsId);
+      const labelsEl = document.getElementById(labelsId);
+      if (!barsEl || !labelsEl) return;
+
+      const entries = Object.entries(dataMap).sort((a, b) => a[0].localeCompare(b[0]));
+      if (entries.length === 0) {
+        barsEl.innerHTML = `<div class="w-full h-full flex items-center justify-center text-xs text-slate-500">No active FDs to chart</div>`;
+        labelsEl.innerHTML = '';
+        return;
+      }
+
+      const maxVal = Math.max(...entries.map((e) => e[1]), 1);
+
+      barsEl.innerHTML = entries.map(([fy, val]) => {
+        const heightPct = Math.max(14, Math.round((val / maxVal) * 100));
+        return `
+          <div class="flex-1 max-w-[68px] h-full flex flex-col justify-end items-center group">
+            <span class="text-[10px] sm:text-xs font-bold text-slate-200 tabular-nums mb-1.5 whitespace-nowrap">${formatCompactINR(val)}</span>
+            <div style="height: ${heightPct}%" class="w-full rounded-t-xl bg-gradient-to-t ${gradientClass} shadow-md transition-all duration-300 group-hover:brightness-110"></div>
+          </div>
+        `;
+      }).join('');
+
+      labelsEl.innerHTML = entries.map(([fy]) => `
+        <div class="flex-1 max-w-[68px] text-center truncate">${fy.replace('FY ', '')}</div>
+      `).join('');
+    }
+
+    function renderTdsRadar(allHolderFds) {
+      const listEl = document.getElementById('tdsRadarList');
+      if (!listEl) return;
+
+      const groups = {};
+      allHolderFds.forEach((fd) => {
+        const key = `${fd.holder}__${fd.bank}`;
+        if (!groups[key]) {
+          groups[key] = {
+            holder: fd.holder,
+            bank: fd.bank,
+            fyInterest: 0,
+            hasClosed: false
+          };
+        }
+        groups[key].fyInterest += calcFy2627Interest(fd);
+        if (fd.status === 'withdrawn') groups[key].hasClosed = true;
+      });
+
+      const rows = Object.values(groups).sort((a, b) => b.fyInterest - a.fyInterest);
+      if (rows.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Add an FD to monitor per-bank ₹40,000 TDS limits.</p>`;
+        return;
+      }
+
+      const TDS_LIMIT = 40000;
+      listEl.innerHTML = rows.map((row) => {
+        const pct = Math.min(100, (row.fyInterest / TDS_LIMIT) * 100);
+        const isCritical = row.fyInterest >= 38000;
+        const isWarning = row.fyInterest >= 28000 && !isCritical;
+
+        let barColor = 'bg-emerald-400';
+        let pctColor = 'text-emerald-400';
+        let alertHtml = '';
+
+        if (isCritical) {
+          barColor = 'bg-rose-500';
+          pctColor = 'text-rose-400';
+          alertHtml = `<p class="text-[11px] font-semibold text-rose-400 mt-1">⚠ Near/Over ₹40k TDS limit! Shift next FD to another bank.</p>`;
+        } else if (isWarning) {
+          barColor = 'bg-amber-400';
+          pctColor = 'text-amber-400';
+          alertHtml = `<p class="text-[11px] font-medium text-amber-300 mt-1">Approaching ₹40,000 limit (${formatINR(TDS_LIMIT - row.fyInterest)} buffer left)</p>`;
+        }
+
+        const holderPillClass = row.holder === 'Reema'
+          ? 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30'
+          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        return `
+          <div class="bg-[#0B1120] border border-slate-800/90 rounded-xl p-3">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ${holderPillClass}">${row.holder}</span>
+                <span class="text-xs sm:text-sm font-bold text-white truncate">${row.bank}</span>
+                ${row.hasClosed ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400 shrink-0">Incl. Closed</span>` : ''}
+              </div>
+              <div class="text-right shrink-0 tabular-nums">
+                <span class="text-xs sm:text-sm font-extrabold text-white">${formatINR(row.fyInterest)}</span>
+                <span class="text-[11px] text-slate-500"> / ₹40,000</span>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div style="width: ${pct.toFixed(1)}%" class="h-full rounded-full ${barColor} transition-all duration-300"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div>${alertHtml}</div>
+              <span class="text-[11px] font-bold tabular-nums mt-1 ${pctColor}">${pct.toFixed(0)}%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRegistry(activeFds, withdrawnFds) {
+      document.getElementById('countActiveBadge').textContent = activeFds.length;
+      document.getElementById('countWithdrawnBadge').textContent = withdrawnFds.length;
+
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const sourceList = currentStatusFilter === 'active' ? activeFds : withdrawnFds;
+      const filtered = query
+        ? sourceList.filter((f) => f.bank.toLowerCase().includes(query) || f.holder.toLowerCase().includes(query))
+        : sourceList;
+
+      const container = document.getElementById('fdCardsContainer');
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-[#0B1120] border border-dashed border-slate-800 rounded-2xl p-8 text-center space-y-2">
+            <p class="text-sm font-semibold text-slate-300">No ${currentStatusFilter} Fixed Deposits found</p>
+            <p class="text-xs text-slate-500">Tap "+ Add FD" to record a deposit for Chintan or Reema.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((fd) => {
+        const dailyInt = calcPerDayInterest(fd);
+        const holderBadge = fd.holder === 'Reema'
+          ? 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30'
+          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+
+        const isWithdrawn = fd.status === 'withdrawn';
+
+        return `
+          <div class="bg-[#0B1120] border border-slate-800/90 hover:border-slate-700 rounded-2xl p-4 flex flex-col justify-between gap-3.5 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm sm:text-base font-bold text-white truncate">${fd.bank}</h3>
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${holderBadge}">${fd.holder}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">
+                  ${isWithdrawn
+                    ? `Closed early on <span class="text-amber-300 font-semibold">${formatDisplayDate(fd.withdrawnOn)}</span>`
+                    : `Booked ${formatDisplayDate(fd.createdOn)} • Matures <span class="text-slate-200 font-semibold">${formatDisplayDate(fd.matureDate)}</span>`
+                  }
+                </p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs font-extrabold text-emerald-400 tabular-nums shrink-0">
+                ${Number(fd.rate).toFixed(2)}%
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 bg-[#131C31] rounded-xl p-2.5 border border-slate-800/80">
+              <div>
+                <span class="block text-[10px] text-slate-400">Principal</span>
+                <span class="text-xs sm:text-sm font-bold text-white tabular-nums">${formatINR(fd.amount)}</span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-slate-400">${isWithdrawn ? 'Payout' : 'Maturity Val'}</span>
+                <span class="text-xs sm:text-sm font-bold ${isWithdrawn ? 'text-amber-300' : 'text-cyan-300'} tabular-nums">
+                  ${formatINR(isWithdrawn ? fd.withdrawnPayout : fd.matureAmount)}
+                </span>
+              </div>
+              <div>
+                <span class="block text-[10px] text-slate-400">Per-Day Int</span>
+                <span class="text-xs sm:text-sm font-bold text-emerald-400 tabular-nums">
+                  ${isWithdrawn ? 'Closed' : formatINRDecimal(dailyInt)}
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 pt-0.5">
+              ${!isWithdrawn ? `
+                <button type="button" onclick="downloadIcs('${fd.id}')" class="py-2 px-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/25 text-indigo-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition active:scale-95">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Calendar</span>
+                </button>
+                <button type="button" onclick="openWithdrawModal('${fd.id}')" class="py-2 px-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-300 text-[11px] font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                  <span>Early Withdraw</span>
+                </button>
+              ` : `
+                <button type="button" onclick="reopenWithdrawnFd('${fd.id}')" class="py-2 px-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-[11px] font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                  <span>Restore Active</span>
+                </button>
+              `}
+
+              <button type="button" onclick="editFd('${fd.id}')" class="py-2 px-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                <span>Edit</span>
+              </button>
+
+              <button type="button" onclick="openDeleteModal('${fd.id}')" class="py-2 px-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-300 text-[11px] font-semibold flex items-center justify-center gap-1 transition active:scale-95">
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. FILTER & NAVIGATION INTERACTIONS
+    // -------------------------------------------------------------------------
+    window.setHolderFilter = function (holder) {
+      currentHolderFilter = holder;
+      ['All', 'Chintan', 'Reema'].forEach((h) => {
+        const btn = document.getElementById(`filter-${h}`);
+        if (!btn) return;
+        if (h === holder) {
+          btn.className = 'holder-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-[#00D2FF] text-slate-950 shadow-sm';
+        } else {
+          btn.className = 'holder-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center text-slate-400 hover:text-white';
+        }
+      });
+      renderAll();
+    };
+
+    window.setStatusFilter = function (status) {
+      currentStatusFilter = status;
+      const activeBtn = document.getElementById('statusTab-active');
+      const withdrawnBtn = document.getElementById('statusTab-withdrawn');
+      if (status === 'active') {
+        activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition';
+        withdrawnBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      } else {
+        withdrawnBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition';
+        activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+      }
+      renderAll();
+    };
+
+    window.scrollToSection = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // -------------------------------------------------------------------------
+    // 6. ADD / EDIT FD MODAL & FORM CALCULATIONS
+    // -------------------------------------------------------------------------
+    let isMatureManuallyOverridden = false;
+
+    window.autoEstimateMaturity = function (forceRecalc = false) {
+      if (forceRecalc) {
+        isMatureManuallyOverridden = false;
+      }
+
+      const p = parseFloat(document.getElementById('formAmount')?.value) || 0;
+      const r = parseFloat(document.getElementById('formRate')?.value) || 0;
+      const createdStr = document.getElementById('formCreated')?.value;
+      const matureStr = document.getElementById('formMature')?.value;
+      const matureInput = document.getElementById('formMatureAmount');
+
+      if (!isMatureManuallyOverridden && matureInput) {
+        if (p > 0 && r > 0 && createdStr && matureStr) {
+          const cDate = new Date(createdStr + 'T00:00:00');
+          const mDate = new Date(matureStr + 'T00:00:00');
+          const diffDays = Math.max(0, (mDate - cDate) / (1000 * 60 * 60 * 24));
+          if (diffDays > 0) {
+            const years = diffDays / 365;
+            // Standard Indian bank quarterly compounding: A = P * (1 + r/400)^(4 * years)
+            const estimated = Math.round(p * Math.pow(1 + r / 400, 4 * years));
+            matureInput.value = estimated;
+          } else {
+            matureInput.value = Math.round(p);
+          }
+        } else if (p > 0) {
+          matureInput.value = Math.round(p);
+        } else {
+          matureInput.value = '';
+        }
+      }
+
+      updateLivePreview();
+    };
+
+    window.handleManualMatureEdit = function () {
+      isMatureManuallyOverridden = true;
+      updateLivePreview();
+    };
+
+    window.openFdModal = function (fdToEdit = null) {
+      const modal = document.getElementById('fdModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (fdToEdit) {
+        isMatureManuallyOverridden = true;
+        document.getElementById('modalTitle').textContent = 'Edit Fixed Deposit';
+        document.getElementById('editFdId').value = fdToEdit.id;
+        selectFormHolder(fdToEdit.holder);
+
+        // Ensure bank exists in dropdown (add to customBanks if needed)
+        const allBanks = getAllBanks();
+        if (fdToEdit.bank && !allBanks.includes(fdToEdit.bank)) {
+          customBanks.unshift(fdToEdit.bank);
+        }
+        populateBankDropdown(fdToEdit.bank);
+        document.getElementById('customBankAddBox').classList.add('hidden');
+
+        document.getElementById('formAmount').value = fdToEdit.amount;
+        document.getElementById('formRate').value = fdToEdit.rate;
+        document.getElementById('formCreated').value = fdToEdit.createdOn;
+        document.getElementById('formMature').value = fdToEdit.matureDate;
+        document.getElementById('formMatureAmount').value = fdToEdit.matureAmount;
+      } else {
+        isMatureManuallyOverridden = false;
+        document.getElementById('modalTitle').textContent = 'Add New Fixed Deposit';
+        document.getElementById('editFdId').value = '';
+        document.getElementById('fdForm').reset();
+        selectFormHolder(currentHolderFilter === 'Reema' ? 'Reema' : 'Chintan');
+        populateBankDropdown();
+        document.getElementById('customBankAddBox').classList.add('hidden');
+
+        const today = new Date();
+        const nextYear = new Date(today);
+        nextYear.setFullYear(today.getFullYear() + 1);
+        document.getElementById('formCreated').value = today.toISOString().split('T')[0];
+        document.getElementById('formMature').value = nextYear.toISOString().split('T')[0];
+      }
+
+      updateLivePreview();
+    };
+
+    window.closeFdModal = function () {
+      const modal = document.getElementById('fdModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.selectFormHolder = function (holder) {
+      document.getElementById('formHolder').value = holder;
+      const cBtn = document.getElementById('holderBtn-Chintan');
+      const rBtn = document.getElementById('holderBtn-Reema');
+      if (holder === 'Chintan') {
+        cBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-[#00D2FF] bg-[#00D2FF]/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition';
+        rBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-700 bg-[#0B1120] text-slate-400 font-semibold text-sm flex items-center justify-center gap-2 transition';
+      } else {
+        rBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-fuchsia-400 bg-fuchsia-500/15 text-white font-bold text-sm flex items-center justify-center gap-2 transition';
+        cBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-700 bg-[#0B1120] text-slate-400 font-semibold text-sm flex items-center justify-center gap-2 transition';
+      }
+      updateLivePreview();
+    };
+
+    window.handleBankSelectChange = function () {
+      const val = document.getElementById('formBankSelect').value;
+      const box = document.getElementById('customBankAddBox');
+      if (val === '__ADD_CUSTOM__') {
+        box.classList.remove('hidden');
+        renderCustomBankChips();
+        const inp = document.getElementById('newBankNameInput');
+        if (inp) inp.focus();
+      } else {
+        box.classList.add('hidden');
+      }
+      updateLivePreview();
+    };
+
+    window.updateLivePreview = function () {
+      const p = parseFloat(document.getElementById('formAmount')?.value) || 0;
+      const r = parseFloat(document.getElementById('formRate')?.value) || 0;
+      const m = parseFloat(document.getElementById('formMatureAmount')?.value) || 0;
+      const holder = document.getElementById('formHolder')?.value || 'Chintan';
+      const bankSel = document.getElementById('formBankSelect')?.value || '';
+      const bank = bankSel === '__ADD_CUSTOM__'
+        ? (document.getElementById('newBankNameInput')?.value.trim() || 'New Bank')
+        : bankSel;
+
+      const daily = (p * r) / (100 * 365);
+      const totalInt = Math.max(0, m - p);
+      const annual = (p * r) / 100;
+
+      const dailyEl = document.getElementById('previewDailyInt');
+      const totalIntEl = document.getElementById('previewTotalInt');
+      const tdsLabelEl = document.getElementById('previewTdsLabel');
+      const tdsBadgeEl = document.getElementById('previewTdsBadge');
+
+      if (dailyEl) dailyEl.textContent = `${formatINRDecimal(daily)} / day`;
+      if (totalIntEl) totalIntEl.textContent = formatINR(totalInt);
+      if (tdsLabelEl) tdsLabelEl.textContent = `${holder} • ${bank} TDS Impact:`;
+      if (tdsBadgeEl) tdsBadgeEl.textContent = `+${formatINR(annual)} / yr`;
+    };
+
+    window.handleSaveFd = function (e) {
+      if (e) e.preventDefault();
+
+      try {
+        const editId = document.getElementById('editFdId').value;
+        const holder = document.getElementById('formHolder').value || 'Chintan';
+        const bankSel = document.getElementById('formBankSelect').value;
+        let bank = bankSel;
+
+        if (bankSel === '__ADD_CUSTOM__') {
+          const typedBank = document.getElementById('newBankNameInput').value.trim();
+          if (!typedBank) {
+            showToast('Please enter & save the custom bank name');
+            document.getElementById('newBankNameInput').focus();
+            return;
+          }
+          bank = typedBank;
+          if (!getAllBanks().some((b) => b.toLowerCase() === bank.toLowerCase())) {
+            customBanks.unshift(bank);
+          }
+          populateBankDropdown(bank);
+        }
+
+        const amount = parseFloat(document.getElementById('formAmount').value);
+        const rate = parseFloat(document.getElementById('formRate').value);
+        const createdOn = document.getElementById('formCreated').value;
+        const matureDate = document.getElementById('formMature').value;
+        let matureAmount = parseFloat(document.getElementById('formMatureAmount').value);
+
+        if (!amount || amount <= 0) {
+          showToast('Please enter a valid FD Amount');
+          document.getElementById('formAmount').focus();
+          return;
+        }
+        if (!rate || rate <= 0) {
+          showToast('Please enter a valid Interest Rate');
+          document.getElementById('formRate').focus();
+          return;
+        }
+        if (!createdOn || !matureDate) {
+          showToast('Please select Created and Maturity dates');
+          return;
+        }
+        if (new Date(matureDate + 'T00:00:00') < new Date(createdOn + 'T00:00:00')) {
+          showToast('Mature Date cannot be earlier than Created Date');
+          return;
+        }
+
+        if (!matureAmount || matureAmount <= 0) {
+          const diffDays = Math.max(0, (new Date(matureDate + 'T00:00:00') - new Date(createdOn + 'T00:00:00')) / (1000 * 60 * 60 * 24));
+          matureAmount = Math.round(amount * Math.pow(1 + rate / 400, 4 * (diffDays / 365)));
+        }
+
+        const existing = editId ? fdRecords.find((f) => f.id === editId) : null;
+        const record = {
+          id: editId || 'fd_' + Date.now(),
+          holder,
+          bank,
+          amount,
+          rate,
+          createdOn,
+          matureDate,
+          matureAmount,
+          status: existing?.status || 'active',
+          withdrawnOn: existing?.withdrawnOn || null,
+          withdrawnPayout: existing?.withdrawnPayout || null,
+          penaltyRate: existing?.penaltyRate || null,
+          isSample: false
+        };
+
+        if (editId) {
+          fdRecords = fdRecords.map((f) => (f.id === editId ? record : f));
+        } else {
+          fdRecords.unshift(record);
+        }
+
+        // Persist locally & re-render immediately before background sync
+        saveToLocalStorage(Date.now());
+        closeFdModal();
+        renderAll();
+        showToast(editId ? 'Fixed Deposit updated!' : 'Fixed Deposit saved!');
+
+        // Background live sync to Reema's phone (non-blocking)
+        publishStateToNtfy().catch((err) => console.warn('Background sync queued:', err));
+      } catch (err) {
+        console.error('Error saving FD:', err);
+        showToast('Could not save FD — please check inputs');
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 7. CLEAR SAMPLE FDS, EDIT, DELETE, EARLY WITHDRAWAL & SYNC ACTIONS
+    // -------------------------------------------------------------------------
+    window.openClearSampleModal = function () {
+      const modal = document.getElementById('clearSampleModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeClearSampleModal = function () {
+      const modal = document.getElementById('clearSampleModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.confirmClearSampleFds = function () {
+      try {
+        localStorage.setItem(`${STORAGE_KEY_PREFIX}${roomCode}_samples_cleared`, '1');
+        fdRecords = fdRecords.filter((f) => !f.isSample);
+        saveToLocalStorage(Date.now());
+        closeClearSampleModal();
+        renderAll();
+        showToast('Sample FDs cleared!');
+        publishStateToNtfy().catch((err) => console.warn('Background sync queued:', err));
+      } catch (err) {
+        console.error('Clear sample FDs error:', err);
+        showToast('Could not clear sample FDs');
+      }
+    };
+
+    window.editFd = function (id) {
+      const fd = fdRecords.find((f) => f.id === id);
+      if (fd) openFdModal(fd);
+    };
+
+    window.openDeleteModal = function (id) {
+      const fd = fdRecords.find((f) => f.id === id);
+      if (!fd) return;
+      document.getElementById('deleteFdId').value = fd.id;
+      document.getElementById('deleteFdLabel').textContent = `${fd.holder} • ${fd.bank} (${formatINR(fd.amount)})`;
+      const modal = document.getElementById('deleteConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeDeleteModal = function () {
+      const modal = document.getElementById('deleteConfirmModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.executeDeleteFd = function () {
+      const id = document.getElementById('deleteFdId').value;
+      const target = fdRecords.find((f) => f.id === id);
+      if (target && target.isSample) {
+        const remainingSamples = fdRecords.filter((f) => f.id !== id && f.isSample).length;
+        if (remainingSamples === 0) {
+          localStorage.setItem(`${STORAGE_KEY_PREFIX}${roomCode}_samples_cleared`, '1');
+        }
+      }
+      fdRecords = fdRecords.filter((f) => f.id !== id);
+      saveToLocalStorage(Date.now());
+      closeDeleteModal();
+      renderAll();
+      showToast('Fixed Deposit deleted');
+      publishStateToNtfy().catch(() => {});
+    };
+
+    window.openWithdrawModal = function (id) {
+      const fd = fdRecords.find((f) => f.id === id);
+      if (!fd) return;
+      document.getElementById('withdrawFdId').value = fd.id;
+      document.getElementById('withdrawFdSummary').textContent = `${fd.holder} • ${fd.bank} (${formatINR(fd.amount)} @ ${Number(fd.rate).toFixed(2)}%)`;
+      document.getElementById('withdrawDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('withdrawPenalty').value = '1.0';
+      recalcEarlyPayout();
+
+      const modal = document.getElementById('withdrawModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeWithdrawModal = function () {
+      const modal = document.getElementById('withdrawModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.recalcEarlyPayout = function () {
+      const id = document.getElementById('withdrawFdId').value;
+      const fd = fdRecords.find((f) => f.id === id);
+      if (!fd) return;
+      const wDateStr = document.getElementById('withdrawDate').value;
+      const penalty = parseFloat(document.getElementById('withdrawPenalty').value) || 0;
+      const cDate = new Date(fd.createdOn + 'T00:00:00');
+      const wDate = new Date(wDateStr + 'T00:00:00');
+      const days = Math.max(0, (wDate - cDate) / (1000 * 60 * 60 * 24));
+      const netRate = Math.max(0, Number(fd.rate) - penalty);
+      const payout = Math.round(Number(fd.amount) * Math.pow(1 + netRate / 400, 4 * (days / 365)));
+      document.getElementById('withdrawPayout').value = payout;
+    };
+
+    window.confirmEarlyWithdrawal = function (e) {
+      if (e) e.preventDefault();
+      const id = document.getElementById('withdrawFdId').value;
+      const wDate = document.getElementById('withdrawDate').value;
+      const penalty = parseFloat(document.getElementById('withdrawPenalty').value) || 0;
+      const payout = parseFloat(document.getElementById('withdrawPayout').value) || 0;
+
+      fdRecords = fdRecords.map((f) => {
+        if (f.id !== id) return f;
+        return {
+          ...f,
+          status: 'withdrawn',
+          withdrawnOn: wDate,
+          penaltyRate: penalty,
+          withdrawnPayout: payout
+        };
+      });
+
+      saveToLocalStorage(Date.now());
+      closeWithdrawModal();
+      renderAll();
+      showToast('FD marked as closed early');
+      publishStateToNtfy().catch(() => {});
+    };
+
+    window.reopenWithdrawnFd = function (id) {
+      fdRecords = fdRecords.map((f) => {
+        if (f.id !== id) return f;
+        return {
+          ...f,
+          status: 'active',
+          withdrawnOn: null,
+          withdrawnPayout: null,
+          penaltyRate: null
+        };
+      });
+      saveToLocalStorage(Date.now());
+      renderAll();
+      showToast('FD restored to Active');
+      publishStateToNtfy().catch(() => {});
+    };
+
+    window.downloadIcs = function (id) {
+      const fd = fdRecords.find((f) => f.id === id);
+      if (!fd || !fd.matureDate) return;
+      const dt = fd.matureDate.replace(/-/g, '');
+      const title = `FD Maturity: ${fd.holder} - ${fd.bank} (${formatINR(fd.matureAmount)})`;
+      const desc = `Holder: ${fd.holder}\\nBank: ${fd.bank}\\nPrincipal: ${formatINR(fd.amount)}\\nRate: ${fd.rate}%\\nMaturity Value: ${formatINR(fd.matureAmount)}\\nCheck FY TDS limit before renewing.`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//FDTrack.in//EN',
+        'BEGIN:VEVENT',
+        `UID:${fd.id}@fdtrack.in`,
+        `DTSTAMP:${dt}T090000Z`,
+        `DTSTART;VALUE=DATE:${dt}`,
+        `DTEND;VALUE=DATE:${dt}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${desc}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${fd.holder}_${fd.bank.replace(/\s+/g, '_')}_Maturity.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar reminder (.ics) downloaded');
+    };
+
+    window.openSyncModal = function () {
+      const modal = document.getElementById('syncModal');
+      if (!modal) return;
+      document.getElementById('displayRoomCode').textContent = roomCode;
+      document.getElementById('roomCodeInput').value = roomCode;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeSyncModal = function () {
+      const modal = document.getElementById('syncModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    window.copyInviteLink = function () {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const inviteUrl = `${baseUrl}?room=${encodeURIComponent(roomCode)}`;
+      copyTextToClipboard(inviteUrl);
+      showToast('1-Tap Invite Link copied for Reema!');
+    };
+
+    window.generatePrivateRoomCode = function () {
+      const randPin = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('roomCodeInput').value = `CHINTAN-REEMA-${randPin}`;
+    };
+
+    window.switchHouseholdRoom = function () {
+      const raw = (document.getElementById('roomCodeInput').value || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (!raw || raw.length < 4) {
+        showToast('Enter a valid room code (min 4 chars)');
+        return;
+      }
+      roomCode = raw;
+      localStorage.setItem('fdtrack_room_code', roomCode);
+      document.getElementById('displayRoomCode').textContent = roomCode;
+      loadFromLocalStorage();
+      populateBankDropdown();
+      renderAll();
+      startNtfyStream(roomCode);
+      showToast(`Switched to room ${roomCode}`);
+    };
+
+    window.copyBackupPayload = function () {
+      const payload = JSON.stringify({ roomCode, customBanks, records: fdRecords });
+      copyTextToClipboard(payload);
+      showToast('Backup JSON copied to clipboard');
+    };
+
+    window.toggleRestoreBox = function () {
+      const box = document.getElementById('restoreBox');
+      if (box) box.classList.toggle('hidden');
+    };
+
+    window.applyBackupPayload = function () {
+      try {
+        const raw = document.getElementById('restoreTextarea').value.trim();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.records)) {
+          showToast('Invalid backup code');
+          return;
+        }
+        fdRecords = parsed.records;
+        if (Array.isArray(parsed.customBanks)) {
+          customBanks = parsed.customBanks;
+        }
+        if (!fdRecords.some((f) => f.isSample)) {
+          localStorage.setItem(`${STORAGE_KEY_PREFIX}${roomCode}_samples_cleared`, '1');
+        }
+        saveToLocalStorage(Date.now());
+        populateBankDropdown();
+        renderAll();
+        document.getElementById('restoreTextarea').value = '';
+        document.getElementById('restoreBox').classList.add('hidden');
+        closeSyncModal();
+        showToast('Backup imported & synced!');
+        publishStateToNtfy().catch(() => {});
+      } catch (e) {
+        showToast('Could not parse backup code');
+      }
+    };
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Boot App
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initCloudSync);
+    } else {
+      initCloudSync();
+    }
+  </script>
+</body>
+</html>
